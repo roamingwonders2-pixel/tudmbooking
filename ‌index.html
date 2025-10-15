@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUDM Booking System - Subang Air Base</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.14.0/Sortable.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #2563eb;
+            --accent: #dc2626;
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --success: #16a34a;
+            --warning: #d97706;
+            --gray: #64748b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .logo {
+            margin-bottom: 30px;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .logo p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-block {
+            width: 100%;
+        }
+        
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .remember {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .remember input {
+            margin-right: 8px;
+        }
+        
+        .forgot-password {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .forgot-password a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        /* Main App Styles */
+        .app-container {
+            display: none;
+            width: 100%;
+        }
+        
+        .sidebar {
+            width: 280px;
+            background: var(--primary);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar-header h2 {
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar-header h2 i {
+            margin-right: 10px;
+        }
+        
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+        
+        .menu-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .menu-item:hover, .menu-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--accent);
+        }
+        
+        .menu-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: auto;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+        
+        .main-content {
+            margin-left: 280px;
+            padding: 20px;
+            width: calc(100% - 280px);
+            background: var(--light);
+            min-height: 100vh;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 24px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .user-dropdown {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .user-dropdown:hover {
+            background: #f1f5f9;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            width: 200px;
+            padding: 10px 0;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .dropdown-menu.show {
+            display: block;
+        }
+        
+        .dropdown-item {
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .dropdown-item:hover {
+            background: #f1f5f9;
+        }
+        
+        .dropdown-item i {
+            margin-right: 10px;
+            width: 20px;
+            color: var(--gray);
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 5px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--secondary);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card h3 {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .stat-card .value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .content-area {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .card-header h2 {
+            font-size: 18px;
+            color: var(--primary);
+        }
+        
+        /* Page Specific Styles */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Loading Spinner */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Alert Messages */
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .alert-success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: var(--success);
+        }
+        
+        .alert-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--accent);
+        }
+        
+        .alert-warning {
+            background: #fffbeb;
+            border: 1px solid #fed7aa;
+            color: var(--warning);
+        }
+        
+        .alert i {
+            margin-right: 10px;
+        }
+        
+        /* Slot Builder Styles */
+        .slot-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .time-slot {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .time-slot h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .time-slot h3 i {
+            margin-right: 8px;
+        }
+        
+        .slot-list {
+            min-height: 100px;
+        }
+        
+        .slot-item {
+            background: white;
+            border-radius: 5px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            cursor: move;
+        }
+        
+        .slot-date {
+            font-weight: 600;
+        }
+        
+        .slot-stock {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        /* Booking Form Styles */
+        .booking-form {
+            max-width: 600px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 5px;
+            padding: 30px;
+            text-align: center;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--secondary);
+            background: #f0f9ff;
+        }
+        
+        .upload-area i {
+            font-size: 40px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        /* Notifications Styles */
+        .notification-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            transition: background 0.3s;
+        }
+        
+        .notification-item:hover {
+            background: #f8fafc;
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+        }
+        
+        .notification-icon.approval {
+            background: var(--warning);
+        }
+        
+        .notification-icon.alert {
+            background: var(--accent);
+        }
+        
+        .notification-icon.update {
+            background: var(--success);
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-content h4 {
+            margin-bottom: 5px;
+        }
+        
+        .notification-content p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .notification-time {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        /* Asset Catalog Styles */
+        .asset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .asset-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .asset-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .asset-image {
+            height: 150px;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+        }
+        
+        .asset-details {
+            padding: 15px;
+        }
+        
+        .asset-details h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .asset-details p {
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .asset-status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-available {
+            background: #dcfce7;
+            color: var(--success);
+        }
+        
+        .status-maintenance {
+            background: #fef3c7;
+            color: var(--warning);
+        }
+        
+        .status-unavailable {
+            background: #fee2e2;
+            color: var(--accent);
+        }
+        
+        /* QR Simulation Styles */
+        .qr-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: #f3f4f6;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        /* Calendar Styles */
+        .calendar {
+            width: 100%;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: #e2e8f0;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .calendar-day {
+            background: white;
+            padding: 10px;
+            min-height: 100px;
+        }
+        
+        .calendar-day.header {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            font-weight: 600;
+            min-height: auto;
+        }
+        
+        .calendar-day.other-month {
+            background: #f8fafc;
+            color: #94a3b8;
+        }
+        
+        .calendar-event {
+            background: #dbeafe;
+            border-radius: 3px;
+            padding: 3px 6px;
+            margin-top: 5px;
+            font-size: 12px;
+            color: var(--primary);
+        }
+        
+        .calendar-blackout {
+            background: #fee2e2;
+            border-radius: 3px;
+            padding: 3px 6px;
+            margin-top: 5px;
+            font-size: 12px;
+            color: var(--accent);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            color: var(--primary);
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        /* Print Styles */
+        @media print {
+            .sidebar, .header, .btn {
+                display: none !important;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #e2e8f0;
+            }
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .content-area {
+                grid-template-columns: 1fr;
+            }
+            
+            .slot-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar .menu-text {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+                width: calc(100% - 70px);
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            .user-dropdown span {
+                display: none;
+            }
+        }
+        
+        /* Session Timeout Warning */
+        .timeout-warning {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--warning);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 3000;
+            display: none;
+        }
+        
+        .timeout-warning.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="login-page">
+        <div class="login-box">
+            <div class="logo">
+                <h1><i class="fas fa-plane"></i> TUDM Booking System</h1>
+                <p>Smart Facility & Asset Booking for Subang Air Base</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="username">Username *</label>
+                <input type="text" id="username" class="form-control" placeholder="Enter your username">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password *</label>
+                <input type="password" id="password" class="form-control" placeholder="Enter your password">
+                <div style="margin-top: 5px; font-size: 12px; color: var(--success); display: none;" id="password-strength">
+                    <i class="fas fa-check"></i> Strong password
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="role">Select Role *</label>
+                <select id="role" class="form-control">
+                    <option value="">Choose your role</option>
+                    <option value="requester">Requester (Military/Civilian)</option>
+                    <option value="approver">Unit Approver (OIC/Adjutant)</option>
+                    <option value="operations">Base Operations</option>
+                    <option value="security">Security/Provost</option>
+                    <option value="finance">Finance</option>
+                    <option value="admin">System Admin</option>
+                    <option value="auditor">Auditor (Read-only)</option>
+                </select>
+            </div>
+            
+            <div class="remember">
+                <input type="checkbox" id="remember">
+                <label for="remember">Remember me</label>
+            </div>
+            
+            <button class="btn btn-block" id="login-btn">
+                <span id="login-text">Login</span>
+                <span id="login-loading" style="display: none;" class="loading"></span>
+            </button>
+            
+            <div class="forgot-password">
+                <a href="#" id="forgot-password">Forgot your password?</a>
+            </div>
+            
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f0;">
+                <p>TUDM Booking System<br>Subang Air Base</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Session Timeout Warning -->
+    <div class="timeout-warning" id="timeout-warning">
+        <i class="fas fa-clock"></i> Your session will expire in <span id="timeout-countdown">2:00</span>
+    </div>
+    
+    <!-- Main Application -->
+    <div class="app-container" id="app-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-plane"></i> TUDM Booking</h2>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span class="menu-text">Dashboard</span>
+                </div>
+                <div class="menu-item" data-page="slot-builder">
+                    <i class="fas fa-th-large"></i>
+                    <span class="menu-text">Drag & Drop Slot Builder</span>
+                </div>
+                <div class="menu-item" data-page="set-booking">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span class="menu-text">Set Booking Date</span>
+                </div>
+                <div class="menu-item" data-page="manage-bookings">
+                    <i class="fas fa-tasks"></i>
+                    <span class="menu-text">Manage Bookings</span>
+                </div>
+                <div class="menu-item" data-page="asset-catalog">
+                    <i class="fas fa-cube"></i>
+                    <span class="menu-text">Service for Bookable</span>
+                </div>
+                <div class="menu-item" data-page="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="menu-text">Notifications</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="menu-item" data-page="help">
+                    <i class="fas fa-question-circle"></i>
+                    <span class="menu-text">Help & Support</span>
+                </div>
+                <div class="menu-item" data-page="about">
+                    <i class="fas fa-info-circle"></i>
+                    <span class="menu-text">About System</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="user-info">
+                    <div class="user-dropdown" id="user-dropdown">
+                        <img src="https://ui-avatars.com/api/?name=TUDM+User&background=2563eb&color=fff" alt="User">
+                        <div>
+                            <div style="font-weight: 600;" id="user-display-name">Lt. Faris</div>
+                            <div style="font-size: 12px; color: var(--gray);" id="user-role">Requester</div>
+                        </div>
+                        <i class="fas fa-chevron-down" style="margin-left: 10px;"></i>
+                    </div>
+                    
+                    <div class="dropdown-menu" id="dropdown-menu">
+                        <div class="dropdown-item" data-action="profile">
+                            <i class="fas fa-user"></i>
+                            <span>My Profile</span>
+                        </div>
+                        <div class="dropdown-item" data-action="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item" data-action="help">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Help & Support</span>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item" data-action="logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Alert Container -->
+            <div id="alert-container"></div>
+            
+            <!-- Dashboard Page -->
+            <div class="page active" id="dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Bookings Today</h3>
+                        <div class="value">1</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Bookings This Week</h3>
+                        <div class="value">18</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Workload This Week</h3>
+                        <div class="value">12 h</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Revenue This Week</h3>
+                        <div class="value">RM 0 (internal)</div>
+                    </div>
+                </div>
+                
+                <div class="content-area">
+                    <div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h2><i class="fas fa-calendar-alt"></i> Smart Calendar</h2>
+                                <div>
+                                    <button class="btn btn-sm" id="today-btn">today</button>
+                                    <button class="btn btn-sm btn-outline" id="month-btn">month</button>
+                                    <button class="btn btn-sm btn-outline" id="week-btn">week</button>
+                                    <button class="btn btn-sm btn-outline" id="day-btn">day</button>
+                                </div>
+                            </div>
+                            <div class="calendar">
+                                <div class="calendar-header">
+                                    <h3>October 2025</h3>
+                                    <div class="calendar-nav">
+                                        <button class="btn btn-sm"><i class="fas fa-chevron-left"></i></button>
+                                        <button class="btn btn-sm"><i class="fas fa-chevron-right"></i></button>
+                                    </div>
+                                </div>
+                                <div class="calendar-grid">
+                                    <div class="calendar-day header">Sun</div>
+                                    <div class="calendar-day header">Mon</div>
+                                    <div class="calendar-day header">Tue</div>
+                                    <div class="calendar-day header">Wed</div>
+                                    <div class="calendar-day header">Thu</div>
+                                    <div class="calendar-day header">Fri</div>
+                                    <div class="calendar-day header">Sat</div>
+                                    
+                                    <div class="calendar-day other-month">28</div>
+                                    <div class="calendar-day other-month">29</div>
+                                    <div class="calendar-day other-month">30</div>
+                                    <div class="calendar-day">1</div>
+                                    <div class="calendar-day">2</div>
+                                    <div class="calendar-day">3</div>
+                                    <div class="calendar-day">4</div>
+                                    
+                                    <div class="calendar-day">5</div>
+                                    <div class="calendar-day">6</div>
+                                    <div class="calendar-day">7</div>
+                                    <div class="calendar-day">8</div>
+                                    <div class="calendar-day">9</div>
+                                    <div class="calendar-day">10</div>
+                                    <div class="calendar-day">11</div>
+                                    
+                                    <div class="calendar-day">12</div>
+                                    <div class="calendar-day">13</div>
+                                    <div class="calendar-day">14</div>
+                                    <div class="calendar-day">15</div>
+                                    <div class="calendar-day">16</div>
+                                    <div class="calendar-day">17</div>
+                                    <div class="calendar-day">18</div>
+                                    
+                                    <div class="calendar-day">19</div>
+                                    <div class="calendar-day">20</div>
+                                    <div class="calendar-day">21
+                                        <div class="calendar-event">Ops Briefing</div>
+                                    </div>
+                                    <div class="calendar-day">22
+                                        <div class="calendar-event">Qualification</div>
+                                    </div>
+                                    <div class="calendar-day">23
+                                        <div class="calendar-blackout">VIP Blackout</div>
+                                    </div>
+                                    <div class="calendar-day">24
+                                        <div class="calendar-event">Parade Drill</div>
+                                    </div>
+                                    <div class="calendar-day">25</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h2><i class="fas fa-list"></i> Upcoming Bookings</h2>
+                                <button class="btn btn-sm" id="new-booking-btn">
+                                    <i class="fas fa-plus"></i> New Booking
+                                </button>
+                            </div>
+                            <div class="booking-list">
+                                <div class="notification-item">
+                                    <div class="notification-icon approval">
+                                        <i class="fas fa-briefcase"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <h4>Ops Briefing</h4>
+                                        <p>09:00–11:00 | Meeting Room A</p>
+                                        <p><span style="color: var(--warning); font-weight: 600;">Pending Approval</span></p>
+                                    </div>
+                                    <div class="notification-time">Tue, Oct 21</div>
+                                </div>
+                                <div class="notification-item">
+                                    <div class="notification-icon alert">
+                                        <i class="fas fa-bullseye"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <h4>Qualification Training</h4>
+                                        <p>14:00–17:00 | Shooting Range</p>
+                                        <p><span style="color: var(--success); font-weight: 600;">Approved</span></p>
+                                    </div>
+                                    <div class="notification-time">Wed, Oct 22</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h2><i class="fas fa-cogs"></i> Manage Assets</h2>
+                            </div>
+                            <p><strong>2 active</strong></p>
+                            <p><strong>Range: Medic+Safety</strong></p>
+                            <div style="margin-top: 15px;">
+                                <h4>Blackouts (VIP/MRO)</h4>
+                                <p>Oct 23: VIP Visit</p>
+                                <p>Oct 30: Maintenance</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h2><i class="fas fa-cubes"></i> Asset Catalogue</h2>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <strong>Shooting Range</strong> – Maintenance Tue
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <strong>Range SOP</strong> – Safety checklist ready
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <strong>Dewan Serbaguna</strong> – Capacity 500
+                            </div>
+                            <div>
+                                <strong>Meeting Room A</strong> – Projector OK
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2><i class="fas fa-mobile-alt"></i> Gate App</h2>
+                            </div>
+                            <p>Android app for QR scanning at guardhouse</p>
+                            <button class="btn btn-block" style="margin-top: 10px;">
+                                <i class="fas fa-qrcode"></i> Open Gate App
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Pages would go here (Slot Builder, Set Booking, etc.) -->
+            <!-- For brevity, I'm showing the enhanced structure -->
+            <!-- Add these pages to the existing code - replace the placeholder comments -->
+
+<!-- Drag & Drop Slot Builder Page -->
+<div class="page" id="slot-builder">
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-th-large"></i> Drag and Drop Slot Builder</h2>
+            <button class="btn btn-sm" id="save-slots">
+                <i class="fas fa-save"></i> Save Changes
+            </button>
+        </div>
+        <p>Booking slot builder gives you granular control over your bookable slots, dates and availability. You can quickly change the slot display order with our drag and drop builder. Duplicate complete date and slot ranges and manage stock for each individual slot.</p>
+        
+        <div class="slot-container">
+            <div class="time-slot">
+                <h3><i class="fas fa-sun"></i> Morning</h3>
+                <div style="margin-bottom: 15px;">
+                    <span class="badge">09:30 AM</span>
+                    <span class="badge">50 slots</span>
+                </div>
+                <div class="slot-list" id="morning-slots">
+                    <div class="slot-item">
+                        <div class="slot-date">September 06, 2025</div>
+                        <div class="slot-stock">30 slots</div>
+                    </div>
+                    <div class="slot-item">
+                        <div class="slot-date">August 04, 2025</div>
+                        <div class="slot-stock">50 slots</div>
+                    </div>
+                    <div class="slot-item">
+                        <div class="slot-date">October 13, 2025</div>
+                        <div class="slot-stock">Unlimited Stock</div>
+                    </div>
+                </div>
+                <button class="btn btn-block" style="margin-top: 10px;">
+                    <i class="fas fa-plus"></i> Add Date
+                </button>
+            </div>
+            
+            <div class="time-slot">
+                <h3><i class="fas fa-moon"></i> Afternoon</h3>
+                <div style="margin-bottom: 15px;">
+                    <span class="badge">03:00 PM</span>
+                    <span class="badge">100 slots</span>
+                </div>
+                <div class="slot-list" id="afternoon-slots">
+                    <div class="slot-item">
+                        <div class="slot-date">September 06, 2025</div>
+                        <div class="slot-stock">30 slots</div>
+                    </div>
+                    <div class="slot-item">
+                        <div class="slot-date">August 04, 2025</div>
+                        <div class="slot-stock">50 slots</div>
+                    </div>
+                    <div class="slot-item">
+                        <div class="slot-date">October 13, 2025</div>
+                        <div class="slot-stock">100 slots</div>
+                    </div>
+                </div>
+                <button class="btn btn-block" style="margin-top: 10px;">
+                    <i class="fas fa-plus"></i> Add Date
+                </button>
+            </div>
+        </div>
+        
+        <div class="card" style="margin-top: 20px;">
+            <div class="card-header">
+                <h3>Slot Configuration</h3>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Default Slot Duration</label>
+                    <select class="form-control">
+                        <option>30 minutes</option>
+                        <option selected>60 minutes</option>
+                        <option>90 minutes</option>
+                        <option>120 minutes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Maximum Advance Booking</label>
+                    <select class="form-control">
+                        <option>7 days</option>
+                        <option selected>30 days</option>
+                        <option>60 days</option>
+                        <option>90 days</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Set Booking Date Page -->
+<div class="page" id="set-booking">
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-calendar-plus"></i> Set Booking Date</h2>
+        </div>
+        
+        <div class="booking-form">
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i> The booking selection dropdowns will automatically adjust how slots and dates are displayed based on your booking schema.
+            </div>
+            
+            <div class="form-group">
+                <label for="booking-purpose">Purpose of Booking *</label>
+                <select id="booking-purpose" class="form-control">
+                    <option value="">Select Purpose</option>
+                    <option value="training">Training Exercise</option>
+                    <option value="briefing">Operations Briefing</option>
+                    <option value="meeting">Staff Meeting</option>
+                    <option value="ceremony">Ceremony/Parade</option>
+                    <option value="maintenance">Equipment Maintenance</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="booking-facility">Select Facility *</label>
+                <select id="booking-facility" class="form-control">
+                    <option value="">Choose Facility</option>
+                    <option value="shooting-range">Shooting Range</option>
+                    <option value="meeting-room-a">Meeting Room A</option>
+                    <option value="dewan-serbaguna">Dewan Serbaguna</option>
+                    <option value="padang-kawad">Padang Kawad</option>
+                    <option value="barracks">Barracks Accommodation</option>
+                </select>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="booking-date">Booking Date *</label>
+                    <input type="date" id="booking-date" class="form-control" min="2025-10-14">
+                </div>
+                <div class="form-group">
+                    <label for="booking-time">Time Slot *</label>
+                    <select id="booking-time" class="form-control">
+                        <option value="">Select Time</option>
+                        <option value="09:30">Morning (09:30 AM) - 30 slots available</option>
+                        <option value="15:00">Afternoon (03:00 PM) - 50 slots available</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="participants">Number of Participants</label>
+                <input type="number" id="participants" class="form-control" placeholder="Enter number of attendees" min="1" max="100">
+            </div>
+            
+            <div class="form-group">
+                <label for="special-requirements">Special Requirements</label>
+                <textarea id="special-requirements" class="form-control" placeholder="Any special equipment or setup requirements" rows="3"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Upload Tasking Letter *</label>
+                <div class="upload-area" id="upload-area">
+                    <i class="fas fa-file-upload"></i>
+                    <p>Click to upload or drag and drop</p>
+                    <p style="font-size: 12px; margin-top: 5px;">PDF, DOC, DOCX (Max. 10MB)</p>
+                </div>
+                <input type="file" id="tasking-letter" style="display: none;" accept=".pdf,.doc,.docx">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <button class="btn btn-outline btn-block" id="check-availability">
+                        <i class="fas fa-search"></i> Check Availability
+                    </button>
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-block" id="submit-booking">
+                        <i class="fas fa-paper-plane"></i> Submit for Approval
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Manage Bookings Page -->
+<div class="page" id="manage-bookings">
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-tasks"></i> Manage Bookings</h2>
+            <div>
+                <button class="btn btn-sm btn-outline">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+        </div>
+        
+        <div class="qr-container">
+            <h3>QR Code Check-in Simulation</h3>
+            <div class="qr-code">
+                <div>
+                    <i class="fas fa-qrcode" style="font-size: 40px; margin-bottom: 10px;"></i>
+                    <p>Scan QR Code for</p>
+                    <p><strong>Meeting Room A</strong></p>
+                    <p>09:00-11:00 | Oct 21, 2025</p>
+                </div>
+            </div>
+            <p>Present this QR code at facility entry point</p>
+            <button class="btn" style="width: auto; margin-top: 10px;">
+                <i class="fas fa-redo"></i> Generate New QR Code
+            </button>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <h3>Your Bookings</h3>
+            
+            <div class="notification-item">
+                <div class="notification-icon update">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="notification-content">
+                    <h4>Ops Briefing - Meeting Room A</h4>
+                    <p><strong>Date:</strong> Tue, Oct 21, 2025 | 09:00–11:00</p>
+                    <p><strong>Status:</strong> <span style="color: var(--warning); font-weight: 600;">Pending Approval</span></p>
+                    <p><strong>Tasking Letter:</strong> <span style="color: var(--success);">Uploaded ✓</span></p>
+                </div>
+                <div class="notification-actions">
+                    <button class="btn btn-sm btn-outline">
+                        <i class="fas fa-edit"></i> Modify
+                    </button>
+                    <button class="btn btn-sm" style="background: var(--accent);">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+            
+            <div class="notification-item">
+                <div class="notification-icon alert">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <div class="notification-content">
+                    <h4>Qualification Training - Shooting Range</h4>
+                    <p><strong>Date:</strong> Wed, Oct 22, 2025 | 14:00–17:00</p>
+                    <p><strong>Status:</strong> <span style="color: var(--success); font-weight: 600;">Approved ✓</span></p>
+                    <p><strong>Check-in:</strong> <span style="color: var(--warning);">Pending</span></p>
+                </div>
+                <div class="notification-actions">
+                    <button class="btn btn-sm">
+                        <i class="fas fa-qrcode"></i> Check In
+                    </button>
+                    <button class="btn btn-sm btn-outline" onclick="document.getElementById('print-modal').classList.add('show')">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                </div>
+            </div>
+            
+            <div class="notification-item">
+                <div class="notification-icon approval">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <div class="notification-content">
+                    <h4>Parade Drill - Padang Kawad</h4>
+                    <p><strong>Date:</strong> Fri, Oct 24, 2025 | 08:00–12:00</p>
+                    <p><strong>Status:</strong> <span style="color: var(--success); font-weight: 600;">Completed ✓</span></p>
+                    <p><strong>Attendance:</strong> 45/50 participants</p>
+                </div>
+                <div class="notification-actions">
+                    <button class="btn btn-sm btn-outline">
+                        <i class="fas fa-file-alt"></i> Report
+                    </button>
+                    <button class="btn btn-sm btn-outline">
+                        <i class="fas fa-redo"></i> Rebook
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Service for Bookable (Asset Catalog) Page -->
+<div class="page" id="asset-catalog">
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-cube"></i> Service for Bookable - Asset Catalog</h2>
+            <div class="search-box">
+                <input type="text" placeholder="Search assets..." class="form-control" style="width: 200px;">
+            </div>
+        </div>
+        
+        <div class="asset-filters" style="margin-bottom: 20px;">
+            <button class="btn btn-sm active">All Assets</button>
+            <button class="btn btn-sm btn-outline">Facilities</button>
+            <button class="btn btn-sm btn-outline">Accommodation</button>
+            <button class="btn btn-sm btn-outline">Equipment</button>
+            <button class="btn btn-sm btn-outline">Available Now</button>
+        </div>
+        
+        <div class="asset-grid">
+            <!-- Facilities -->
+            <div class="asset-card">
+                <div class="asset-image" style="background: linear-gradient(135deg, #2563eb, #1e40af);">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <div class="asset-details">
+                    <h3>Shooting Range</h3>
+                    <p>Indoor shooting facility with safety measures and target systems. Requires medic + safety officer.</p>
+                    <div class="asset-details-row">
+                        <strong>Capacity:</strong> 20 persons
+                    </div>
+                    <div class="asset-details-row">
+                        <strong>Maintenance:</strong> Every Tuesday
+                    </div>
+                    <div class="asset-status status-available">Available</div>
+                    <button class="btn btn-block" style="margin-top: 10px;">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="asset-card">
+                <div class="asset-image" style="background: linear-gradient(135deg, #059669, #047857);">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="asset-details">
+                    <h3>Meeting Room A</h3>
+                    <p>Conference room with projector, AV system, and video conferencing capabilities.</p>
+                    <div class="asset-details-row">
+                        <strong>Capacity:</strong> 30 persons
+                    </div>
+                    <div class="asset-details-row">
+                        <strong>Equipment:</strong> Projector, Screen, Sound System
+                    </div>
+                    <div class="asset-status status-available">Available</div>
+                    <button class="btn btn-block" style="margin-top: 10px;">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="asset-card">
+                <div class="asset-image" style="background: linear-gradient(135deg, #dc2626, #b91c1c);">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <div class="asset-details">
+                    <h3>Dewan Serbaguna</h3>
+                    <p>Multi-purpose hall for ceremonies, briefings, and large gatherings.</p>
+                    <div class="asset-details-row">
+                        <strong>Capacity:</strong> 500 persons
+                    </div>
+                    <div class="asset-details-row">
+                        <strong>Features:</strong> Stage, PA System, Catering Kitchen
+                    </div>
+                    <div class="asset-status status-maintenance">Under Maintenance</div>
+                    <button class="btn btn-block btn-outline" style="margin-top: 10px;" disabled>Unavailable</button>
+                </div>
+            </div>
+            
+            <!-- Accommodation -->
+            <div class="asset-card">
+                <div class="asset-image" style="background: linear-gradient(135deg, #7c3aed, #6d28d9);">
+                    <i class="fas fa-bed"></i>
+                </div>
+                <div class="asset-details">
+                    <h3>Barracks Accommodation</h3>
+                    <p>Military barracks with dormitory-style rooms for temporary stay.</p>
+                    <div class="asset-details-row">
+                        <strong>Capacity:</strong> 100 persons
+                    </div>
+                    <div class="asset-details-row">
+                        <strong>Facilities:</strong> Common showers, Mess hall
+                    </div>
+                    <div class="asset-status status-available">Available</div>
+                    <button class="btn btn-block" style="margin-top: 10px;">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="asset-card">
+                <div class="asset-image" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="asset-details">
+                    <h3>VIP Suites</h3>
+                    <p>Luxury accommodation for visiting officers and dignitaries.</p>
+                    <div class="asset-details-row">
+                        <strong>Rooms:</strong> 5 suites available
+                    </div>
+                    <div class="asset-details-row">
+                        <strong>Amenities:</strong> Private bathroom, AC, Work desk
+                    </div>
+                    <div class="asset-status status-available">Available</div>
+                    <button class="btn btn-block" style="margin-top: 10px;">Book Now</button>
+                </div>
+            </div>
+            
+            <!-- Equipment -->
+            <div class="asset-card">
+                <div class="asset-image" style="background: linear-gradient(135deg, #475569, #334155);">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="asset-details">
+                    <h3>Military Vehicles</h3>
+                    <p>Light and heavy vehicles for transportation and operations.</p>
+                    <div class="asset-details-row">
+                        <strong>Types:</strong> Land Rover, Trucks, Transport vehicles
+                    </div>
+                    <div class="asset-details-row">
+                        <strong>Requirement:</strong> Valid military driving license
+                    </div>
+                    <div class="asset-status status-available">Available</div>
+                    <button class="btn btn-block" style="margin-top: 10px;">Request</button>
+                </div>
+            </div>
+            
+            <div class="asset-card">
+                <div class="asset-image" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="asset-details">
+                    <h3>PA System & Projector</h3>
+                    <p>Audio-visual equipment for presentations and briefings.</p>
+                    <div class="asset-details-row">
+                        <strong>Components:</strong> Mixer, Speakers, Microphones, Projector
+                    </div>
+                    <div class="asset-details-row">
+                        <strong>Setup:</strong> Technician assistance available
+                    </div>
+                    <div class="asset-status status-available">Available</div>
+                    <button class="btn btn-block" style="margin-top: 10px;">Request</button>
+                </div>
+            </div>
+            
+            <div class="asset-card">
+                <div class="asset-image" style="background: linear-gradient(135deg, #10b981, #059669);">
+                    <i class="fas fa-drone"></i>
+                </div>
+                <div class="asset-details">
+                    <h3>Drone Training Equipment</h3>
+                    <p>DJI drones and training equipment for aerial operations training.</p>
+                    <div class="asset-details-row">
+                        <strong>Models:</strong> DJI Mavic, Phantom series
+                    </div>
+                    <div class="asset-details-row">
+                        <strong>Requirement:</strong> Certified drone operator
+                    </div>
+                    <div class="asset-status status-available">Available</div>
+                    <button class="btn btn-block" style="margin-top: 10px;">Request</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .badge {
+        background: var(--secondary);
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        margin-right: 5px;
+    }
+    
+    .asset-details-row {
+        margin-bottom: 5px;
+        font-size: 14px;
+    }
+    
+    .notification-actions {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .asset-filters {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    
+    .search-box {
+        display: flex;
+        gap: 10px;
+    }
+</style>
+
+<script>
+    // Initialize drag and drop for slot builder
+    document.addEventListener('DOMContentLoaded', function() {
+        new Sortable(document.getElementById('morning-slots'), {
+            animation: 150,
+            ghostClass: 'sortable-ghost'
+        });
+        
+        new Sortable(document.getElementById('afternoon-slots'), {
+            animation: 150,
+            ghostClass: 'sortable-ghost'
+        });
+    });
+    
+    // File upload functionality
+    document.getElementById('upload-area').addEventListener('click', function() {
+        document.getElementById('tasking-letter').click();
+    });
+    
+    document.getElementById('tasking-letter').addEventListener('change', function() {
+        if (this.files.length > 0) {
+            document.getElementById('upload-area').innerHTML = `
+                <i class="fas fa-file-pdf" style="color: var(--success);"></i>
+                <p>${this.files[0].name}</p>
+                <p style="font-size: 12px; margin-top: 5px;">Uploaded successfully</p>
+            `;
+        }
+    });
+    
+    // Save slots functionality
+    document.getElementById('save-slots').addEventListener('click', function() {
+        showAlert('Slot configuration saved successfully', 'success');
+    });
+    
+    // Check availability
+    document.getElementById('check-availability').addEventListener('click', function() {
+        const date = document.getElementById('booking-date').value;
+        const facility = document.getElementById('booking-facility').value;
+        
+        if (date && facility) {
+            showAlert('Checking availability for selected date and facility...', 'success');
+            // Simulate API call
+            setTimeout(() => {
+                document.getElementById('booking-time').innerHTML = `
+                    <option value="">Select Time</option>
+                    <option value="09:30">Morning (09:30 AM) - 25 slots available</option>
+                    <option value="15:00">Afternoon (03:00 PM) - 40 slots available</option>
+                `;
+                showAlert('Available time slots loaded successfully', 'success');
+            }, 1000);
+        } else {
+            showAlert('Please select both date and facility', 'error');
+        }
+    });
+    
+    // Submit booking
+    document.getElementById('submit-booking').addEventListener('click', function() {
+        const purpose = document.getElementById('booking-purpose').value;
+        const facility = document.getElementById('booking-facility').value;
+        const date = document.getElementById('booking-date').value;
+        const time = document.getElementById('booking-time').value;
+        
+        if (purpose && facility && date && time) {
+            showAlert('Booking submitted successfully for approval!', 'success');
+            // Reset form
+            document.querySelector('.booking-form').reset();
+            document.getElementById('upload-area').innerHTML = `
+                <i class="fas fa-file-upload"></i>
+                <p>Click to upload or drag and drop</p>
+                <p style="font-size: 12px; margin-top: 5px;">PDF, DOC, DOCX (Max. 10MB)</p>
+            `;
+        } else {
+            showAlert('Please fill in all required fields', 'error');
+        }
+    });
+    
+    // Asset filter buttons
+    document.querySelectorAll('.asset-filters .btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.asset-filters .btn').forEach(b => {
+                b.classList.remove('active');
+                b.classList.add('btn-outline');
+            });
+            this.classList.add('active');
+            this.classList.remove('btn-outline');
+        });
+    });
+</script>
+            <!-- Help & Support Page -->
+            <div class="page" id="help">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-question-circle"></i> Help & Support</h2>
+                    </div>
+                    <div class="content-area">
+                        <div>
+                            <h3 style="margin-bottom: 15px;">Frequently Asked Questions</h3>
+                            <div class="card">
+                                <h4>How do I upload a tasking letter?</h4>
+                                <p>When creating a new booking, you'll find the "Upload Tasking Letter" section where you can drag and drop or browse for your document.</p>
+                            </div>
+                            <div class="card">
+                                <h4>What is the approval process?</h4>
+                                <p>Bookings go through: Submission → Auto Check → Unit Approval → Security Vetting → Ops Allocation → Final Approval</p>
+                            </div>
+                            <div class="card">
+                                <h4>How do I check in for my booking?</h4>
+                                <p>Use the QR code in the Manage Bookings section, or present your booking confirmation at the guardhouse.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="card">
+                                <h3>Contact Support</h3>
+                                <p><strong>Base Operations:</strong> Ext. 2345</p>
+                                <p><strong>IT Helpdesk:</strong> Ext. 1234</p>
+                                <p><strong>Emergency:</strong> Ext. 911</p>
+                            </div>
+                            <div class="card">
+                                <h3>Quick Links</h3>
+                                <ul style="padding-left: 20px; margin-top: 10px;">
+                                    <li><a href="#">Booking Policy</a></li>
+                                    <li><a href="#">Security Procedures</a></li>
+                                    <li><a href="#">Asset Guidelines</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- About System Page -->
+            <div class="page" id="about">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-info-circle"></i> About TUDM Booking System</h2>
+                    </div>
+                    <div class="content-area">
+                        <div>
+                            <h3>System Information</h3>
+                            <p><strong>Version:</strong> 2.1.0</p>
+                            <p><strong>Last Updated:</strong> October 2025</p>
+                            <p><strong>Developed for:</strong> TUDM Subang Air Base</p>
+                            
+                            <h3 style="margin-top: 20px;">System Features</h3>
+                            <ul style="padding-left: 20px; margin-top: 10px;">
+                                <li>Smart Facility & Asset Booking</li>
+                                <li>Drag & Drop Slot Management</li>
+                                <li>Military-Grade Security</li>
+                                <li>QR Code Check-in System</li>
+                                <li>Tasking Letter Integration</li>
+                                <li>Multi-Role Approval Workflow</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="card">
+                                <h3>Security Compliance</h3>
+                                <p>This system meets all government and defence security requirements including:</p>
+                                <ul style="padding-left: 20px; margin-top: 10px;">
+                                    <li>PDPA Compliance</li>
+                                    <li>AES-256 Encryption</li>
+                                    <li>Immutable Audit Trail</li>
+                                    <li>Role-Based Access Control</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Notifications Page -->
+            <div class="page" id="notifications">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-bell"></i> Notifications Center</h2>
+                        <button class="btn btn-sm" id="mark-all-read">
+                            <i class="fas fa-check-double"></i> Mark All Read
+                        </button>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-icon approval">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Approval Required</h4>
+                            <p>Ops Briefing booking requires your approval</p>
+                            <p><span style="color: var(--warning); font-weight: 600;">Unit Approver Action</span></p>
+                        </div>
+                        <div class="notification-time">10 min ago</div>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-icon alert">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Tasking Letter Missing</h4>
+                            <p>Qualification Training booking is missing tasking letter</p>
+                            <p><span style="color: var(--accent); font-weight: 600;">Requester Action</span></p>
+                        </div>
+                        <div class="notification-time">1 hour ago</div>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-icon update">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Security Vetting Complete</h4>
+                            <p>All participants cleared for Range Training</p>
+                            <p><span style="color: var(--success); font-weight: 600;">Security</span></p>
+                        </div>
+                        <div class="notification-time">2 hours ago</div>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-icon approval">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Booking Approved</h4>
+                            <p>Your Parade Drill booking has been approved</p>
+                            <p><span style="color: var(--success); font-weight: 600;">Completed</span></p>
+                        </div>
+                        <div class="notification-time">5 hours ago</div>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-icon alert">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="notification-content">
+                            <h4>Maintenance Scheduled</h4>
+                            <p>Shooting Range maintenance scheduled for Tuesday</p>
+                            <p><span style="color: var(--gray); font-weight: 600;">System</span></p>
+                        </div>
+                        <div class="notification-time">1 day ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="modal" id="logout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Logout</h3>
+                <button class="close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to logout from the TUDM Booking System?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-logout">Cancel</button>
+                <button class="btn" id="confirm-logout">Yes, Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Confirmation Modal -->
+    <div class="modal" id="print-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Print Booking Confirmation</h3>
+                <button class="close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Your booking confirmation is ready to print. Make sure your printer is connected.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancel-print">Cancel</button>
+                <button class="btn" id="confirm-print">Print</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Login Functionality
+        document.getElementById('login-btn').addEventListener('click', function() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            
+            if (username && password && role) {
+                // Show loading state
+                document.getElementById('login-text').style.display = 'none';
+                document.getElementById('login-loading').style.display = 'inline-block';
+                
+                // Simulate login process
+                setTimeout(() => {
+                    document.getElementById('login-page').style.display = 'none';
+                    document.getElementById('app-container').style.display = 'flex';
+                    
+                    // Update user display based on role
+                    const roleText = document.getElementById('role').options[document.getElementById('role').selectedIndex].text;
+                    document.getElementById('user-role').textContent = roleText;
+                    
+                    // Set appropriate user name based on role
+                    const roleNames = {
+                        'requester': 'Lt. Faris',
+                        'approver': 'Maj. Azman',
+                        'operations': 'Cpt. Liyana',
+                        'security': 'WO Rahman',
+                        'finance': 'Ms. Aishah',
+                        'admin': 'System Admin',
+                        'auditor': 'Auditor'
+                    };
+                    
+                    document.getElementById('user-display-name').textContent = roleNames[role] || 'TUDM User';
+                    
+                    // Show success message
+                    showAlert('Login successful! Welcome to TUDM Booking System.', 'success');
+                    
+                }, 1500);
+            } else {
+                showAlert('Please fill in all fields', 'error');
+            }
+        });
+        
+        // Password strength indicator
+        document.getElementById('password').addEventListener('input', function() {
+            if (this.value.length >= 8) {
+                document.getElementById('password-strength').style.display = 'block';
+            } else {
+                document.getElementById('password-strength').style.display = 'none';
+            }
+        });
+        
+        // Forgot password
+        document.getElementById('forgot-password').addEventListener('click', function(e) {
+            e.preventDefault();
+            showAlert('Password reset instructions have been sent to your email.', 'success');
+        });
+        
+        // Navigation
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all items
+                document.querySelectorAll('.menu-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // Hide all pages
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show selected page
+                const pageId = this.getAttribute('data-page');
+                document.getElementById(pageId).classList.add('active');
+                
+                // Update page title
+                const pageTitle = this.querySelector('.menu-text').textContent;
+                document.getElementById('page-title').textContent = pageTitle;
+            });
+        });
+        
+        // User dropdown
+        document.getElementById('user-dropdown').addEventListener('click', function() {
+            document.getElementById('dropdown-menu').classList.toggle('show');
+        });
+        
+        // Dropdown actions
+        document.querySelectorAll('.dropdown-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const action = this.getAttribute('data-action');
+                
+                switch(action) {
+                    case 'profile':
+                        showAlert('Profile page would open here', 'success');
+                        break;
+                    case 'settings':
+                        showAlert('Settings page would open here', 'success');
+                        break;
+                    case 'help':
+                        document.querySelector('[data-page="help"]').click();
+                        break;
+                    case 'logout':
+                        document.getElementById('logout-modal').classList.add('show');
+                        break;
+                }
+                
+                document.getElementById('dropdown-menu').classList.remove('show');
+            });
+        });
+        
+        // Logout functionality
+        document.getElementById('confirm-logout').addEventListener('click', function() {
+            document.getElementById('app-container').style.display = 'none';
+            document.getElementById('login-page').style.display = 'flex';
+            document.getElementById('logout-modal').classList.remove('show');
+            
+            // Reset login form
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('role').value = '';
+            document.getElementById('login-text').style.display = 'inline';
+            document.getElementById('login-loading').style.display = 'none';
+            
+            showAlert('You have been successfully logged out.', 'success');
+        });
+        
+        document.getElementById('cancel-logout').addEventListener('click', function() {
+            document.getElementById('logout-modal').classList.remove('show');
+        });
+        
+        document.querySelectorAll('.close').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.modal').classList.remove('show');
+            });
+        });
+        
+        // New Booking button
+        document.getElementById('new-booking-btn').addEventListener('click', function() {
+            document.querySelector('[data-page="set-booking"]').click();
+            showAlert('Redirecting to booking form', 'success');
+        });
+        
+        // Mark all as read
+        document.getElementById('mark-all-read').addEventListener('click', function() {
+            showAlert('All notifications marked as read', 'success');
+        });
+        
+        // Print functionality
+        document.getElementById('confirm-print').addEventListener('click', function() {
+            window.print();
+            document.getElementById('print-modal').classList.remove('show');
+        });
+        
+        // Alert function
+        function showAlert(message, type) {
+            const alertContainer = document.getElementById('alert-container');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'exclamation-triangle' : 'info'}"></i>
+                ${message}
+            `;
+            
+            alertContainer.appendChild(alert);
+            
+            // Remove alert after 5 seconds
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+        
+        // Session timeout simulation
+        setTimeout(() => {
+            document.getElementById('timeout-warning').classList.add('show');
+            
+            let timeLeft = 120;
+            const countdown = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('timeout-countdown').textContent = 
+                    `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    document.getElementById('timeout-warning').classList.remove('show');
+                    document.getElementById('logout-modal').classList.add('show');
+                }
+            }, 1000);
+        }, 300000); // Show warning after 5 minutes
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.user-info')) {
+                document.getElementById('dropdown-menu').classList.remove('show');
+            }
+        });
+        
+        // Allow Enter key to login
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && document.getElementById('login-page').style.display !== 'none') {
+                document.getElementById('login-btn').click();
+            }
+        });
+        
+        // Calendar view buttons
+        document.getElementById('today-btn').addEventListener('click', function() {
+            this.classList.remove('btn-outline');
+            this.classList.add('btn');
+            document.getElementById('month-btn').classList.remove('btn');
+            document.getElementById('month-btn').classList.add('btn-outline');
+            document.getElementById('week-btn').classList.remove('btn');
+            document.getElementById('week-btn').classList.add('btn-outline');
+            document.getElementById('day-btn').classList.remove('btn');
+            document.getElementById('day-btn').classList.add('btn-outline');
+        });
+        
+        document.getElementById('month-btn').addEventListener('click', function() {
+            this.classList.remove('btn-outline');
+            this.classList.add('btn');
+            document.getElementById('today-btn').classList.remove('btn');
+            document.getElementById('today-btn').classList.add('btn-outline');
+            document.getElementById('week-btn').classList.remove('btn');
+            document.getElementById('week-btn').classList.add('btn-outline');
+            document.getElementById('day-btn').classList.remove('btn');
+            document.getElementById('day-btn').classList.add('btn-outline');
+        });
+        
+        // Mobile menu toggle (would be implemented for smaller screens)
+    </script>
+</body>
+</html>
